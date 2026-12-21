@@ -9,19 +9,19 @@ import os
 from strict import scan_directory, MarkdownValidator
 
 
-DEBUG = 0
+DEBUG = 0	# Use 1 to see all details!
 
 
 def main():
     """ Run main script """
     res = do_script(sys.argv[1:])
     assert isinstance(res, list), "main()"
-    if DEBUG >= 0:
+    if DEBUG > 0:
         print(f"Debug: len(res)={len(res)}")
         for idx, item in enumerate(res, 1):
             print(
-                f"res #{idx}/{len(res)}: num.errs: {len(item)}; "
-                f"{[str(aba.exception) for aba in item]}"
+                f"res #{idx}/{len(res)}: num.errs: {len(item)}, {type(item)}; "
+                f"{[(type(aba), str(aba.exception)) for aba in item]}"
             )
 
 

@@ -24,6 +24,10 @@ class MarkdownValidator:
         self.is_valid: bool = False
         self.error: MarkdownError | None = None
 
+    def safe_path(self) -> str:
+        name = str(self.filepath.resolve())
+        return name if name else "?"
+
     def _diagnose_cause(self, exc: UnicodeDecodeError) -> str:
         bad_bytes = exc.object[exc.start : exc.end]
         if exc.start == 0 and bad_bytes in (b"\xff", b"\xfe"):
