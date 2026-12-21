@@ -6,10 +6,11 @@
 
 import sys
 import os
-from strict import scan_directory, MarkdownValidator
+from strict import scan_directory, MarkdownValidator, stream_latin
 
 
 DEBUG = 0	# Use 1 to see all details!
+SHOW_LATIN1 = False
 
 
 def main():
@@ -38,6 +39,18 @@ def do_script(args):
             continue
         validator = MarkdownValidator(path)
         isok = validator.validate()
+        content, how = (
+            validator.safe_latin1()
+            if validator.has_latin1()
+            else stream_latin(validator.content())
+        ), "Latin1" if validator.safe_latin1() else "SafeUTF"
+        if SHOW_LATIN1:
+            print(
+                f"{validator.safe_path()}: {how}:\n>>>\n",
+                content,
+                end="<<<\n\n",
+                sep="",
+            )
         if isok:
             continue
         print(path, validator)
